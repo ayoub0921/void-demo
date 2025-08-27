@@ -32,8 +32,8 @@ export function GoogleAnalytics({ GA_MEASUREMENT_ID }: GoogleAnalyticsProps) {
 // Hook pour tracker les événements personnalisés
 export function useGoogleAnalytics() {
   const trackEvent = (action: string, category: string, label?: string, value?: number) => {
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('event', action, {
+    if (typeof window !== 'undefined' && (window as Window & { gtag?: (...args: unknown[]) => void }).gtag) {
+      (window as Window & { gtag?: (...args: unknown[]) => void }).gtag!('event', action, {
         event_category: category,
         event_label: label,
         value: value,
@@ -42,16 +42,16 @@ export function useGoogleAnalytics() {
   }
 
   const trackPageView = (url: string) => {
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('config', process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID, {
+    if (typeof window !== 'undefined' && (window as Window & { gtag?: (...args: unknown[]) => void }).gtag) {
+      (window as Window & { gtag?: (...args: unknown[]) => void }).gtag!('config', process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID, {
         page_path: url,
       })
     }
   }
 
   const trackConversion = (conversionId: string, conversionLabel: string) => {
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('event', 'conversion', {
+    if (typeof window !== 'undefined' && (window as Window & { gtag?: (...args: unknown[]) => void }).gtag) {
+      (window as Window & { gtag?: (...args: unknown[]) => void }).gtag!('event', 'conversion', {
         send_to: `${conversionId}/${conversionLabel}`,
       })
     }

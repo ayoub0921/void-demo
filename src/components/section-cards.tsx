@@ -1,4 +1,4 @@
-import { IconTrendingDown, IconTrendingUp, IconShoppingCart, IconUsers, IconCreditCard, IconChartBar } from "@tabler/icons-react"
+import { IconTrendingUp } from "@tabler/icons-react"
 
 import { Badge } from "@/components/ui/badge"
 import {

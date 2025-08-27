@@ -31,8 +31,6 @@ import {
   IconGripVertical,
   IconLayoutColumns,
   IconLoader,
-  IconPlus,
-  IconTrendingUp,
 } from "@tabler/icons-react"
 import {
   ColumnDef,
@@ -49,30 +47,16 @@ import {
   useReactTable,
   VisibilityState,
 } from "@tanstack/react-table"
-import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
+
 import { toast } from "sonner"
 import { z } from "zod"
 
-import { useIsMobile } from "@/hooks/use-mobile"
+
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/components/ui/chart"
+
 import { Checkbox } from "@/components/ui/checkbox"
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "@/components/ui/drawer"
+
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -90,7 +74,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { Separator } from "@/components/ui/separator"
+
 import {
   Table,
   TableBody,
@@ -687,173 +671,6 @@ export function DataTable({
   )
 }
 
-const chartData = [
-  { month: "Jan", orders: 15, revenue: 120000 },
-  { month: "Fév", orders: 18, revenue: 145000 },
-  { month: "Mar", orders: 22, revenue: 180000 },
-  { month: "Avr", orders: 19, revenue: 155000 },
-  { month: "Mai", orders: 25, revenue: 200000 },
-  { month: "Juin", orders: 28, revenue: 225000 },
-]
 
-const chartConfig = {
-  orders: {
-    label: "Commandes",
-    color: "var(--primary)",
-  },
-  revenue: {
-    label: "Revenus",
-    color: "var(--primary)",
-  },
-} satisfies ChartConfig
 
-function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
-  const isMobile = useIsMobile()
 
-  return (
-    <Drawer direction={isMobile ? "bottom" : "right"}>
-      <DrawerTrigger asChild>
-        <Button variant="link" className="text-foreground w-fit px-0 text-left">
-          {item.orderNumber}
-        </Button>
-      </DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader className="gap-1">
-          <DrawerTitle>{item.orderNumber}</DrawerTitle>
-          <DrawerDescription>
-            Détails de la commande et informations client
-          </DrawerDescription>
-        </DrawerHeader>
-        <div className="flex flex-col gap-4 overflow-y-auto px-4 text-sm">
-          {!isMobile && (
-            <>
-              <ChartContainer config={chartConfig}>
-                <AreaChart
-                  accessibilityLayer
-                  data={chartData}
-                  margin={{
-                    left: 0,
-                    right: 10,
-                  }}
-                >
-                  <CartesianGrid vertical={false} />
-                  <XAxis
-                    dataKey="month"
-                    tickLine={false}
-                    axisLine={false}
-                    tickMargin={8}
-                    tickFormatter={(value) => value.slice(0, 3)}
-                    hide
-                  />
-                  <ChartTooltip
-                    cursor={false}
-                    content={<ChartTooltipContent indicator="dot" />}
-                  />
-                  <Area
-                    dataKey="orders"
-                    type="natural"
-                    fill="var(--color-orders)"
-                    fillOpacity={0.6}
-                    stroke="var(--color-orders)"
-                    stackId="a"
-                  />
-                  <Area
-                    dataKey="revenue"
-                    type="natural"
-                    fill="var(--color-revenue)"
-                    fillOpacity={0.4}
-                    stroke="var(--color-revenue)"
-                    stackId="a"
-                  />
-                </AreaChart>
-              </ChartContainer>
-              <Separator />
-              <div className="grid gap-2">
-                <div className="flex gap-2 leading-none font-medium">
-                  Commande traitée avec succès{" "}
-                  <IconTrendingUp className="size-4" />
-                </div>
-                <div className="text-muted-foreground">
-                  Cette commande a été traitée et expédiée dans les délais prévus. 
-                  Le client a été notifié de l'expédition et peut suivre sa livraison.
-                </div>
-              </div>
-              <Separator />
-            </>
-          )}
-          <form className="flex flex-col gap-4">
-            <div className="flex flex-col gap-3">
-              <Label htmlFor="orderNumber">Order Number</Label>
-              <Input id="orderNumber" defaultValue={item.orderNumber} />
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="flex flex-col gap-3">
-                <Label htmlFor="customerName">Customer Name</Label>
-                <Input id="customerName" defaultValue={item.customerName} />
-              </div>
-              <div className="flex flex-col gap-3">
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" defaultValue={item.email} />
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="flex flex-col gap-3">
-                <Label htmlFor="product">Product</Label>
-                <Input id="product" defaultValue={item.product} />
-              </div>
-              <div className="flex flex-col gap-3">
-                <Label htmlFor="status">Status</Label>
-                <Select defaultValue={item.status}>
-                  <SelectTrigger id="status" className="w-full">
-                    <SelectValue placeholder="Sélectionner un statut" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Livré">Livré</SelectItem>
-                    <SelectItem value="En cours de livraison">En cours de livraison</SelectItem>
-                    <SelectItem value="En préparation">En préparation</SelectItem>
-                    <SelectItem value="Annulé">Annulé</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="flex flex-col gap-3">
-                <Label htmlFor="amount">Amount</Label>
-                <Input id="amount" defaultValue={item.amount} />
-              </div>
-              <div className="flex flex-col gap-3">
-                <Label htmlFor="date">Date</Label>
-                <Input id="date" defaultValue={item.date} />
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="flex flex-col gap-3">
-                <Label htmlFor="paymentMethod">Payment Method</Label>
-                <Select defaultValue={item.paymentMethod}>
-                  <SelectTrigger id="paymentMethod" className="w-full">
-                    <SelectValue placeholder="Sélectionner un mode de paiement" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Credit Card">Credit Card</SelectItem>
-                    <SelectItem value="Bank Transfer">Bank Transfer</SelectItem>
-                    <SelectItem value="Cash on Delivery">Cash on Delivery</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="flex flex-col gap-3">
-                <Label htmlFor="shippingAddress">Shipping Address</Label>
-                <Input id="shippingAddress" defaultValue={item.shippingAddress} />
-              </div>
-            </div>
-          </form>
-        </div>
-        <DrawerFooter>
-          <Button>Soumettre</Button>
-          <DrawerClose asChild>
-            <Button variant="outline">Terminé</Button>
-          </DrawerClose>
-        </DrawerFooter>
-      </DrawerContent>
-    </Drawer>
-  )
-}

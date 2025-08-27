@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 
 interface StructuredDataProps {
   type: 'Organization' | 'WebSite' | 'SoftwareApplication' | 'BreadcrumbList' | 'Product' | 'Order'
-  data: Record<string, any>
+  data: Record<string, unknown>
 }
 
 export function StructuredData({ type, data }: StructuredDataProps) {
@@ -132,7 +132,7 @@ export function BreadcrumbStructuredData({ items }: { items: Array<{ name: strin
   )
 }
 
-export function ProductStructuredData({ product }: { product: any }) {
+export function ProductStructuredData({ product }: { product: { name: string; description: string; image: string; price: string } }) {
   return (
     <StructuredData
       type="Product"
@@ -155,7 +155,7 @@ export function ProductStructuredData({ product }: { product: any }) {
   )
 }
 
-export function OrderStructuredData({ order }: { order: any }) {
+export function OrderStructuredData({ order }: { order: { orderNumber: string; date: string; status: string; amount: string; customerName: string; email: string; product: string } }) {
   return (
     <StructuredData
       type="Order"
