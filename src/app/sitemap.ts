@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://void-ecommerce.com'
+  const baseUrl = 'https://ecomerce-dashboard.netlify.app/'
   
   return [
     {

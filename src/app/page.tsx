@@ -60,7 +60,7 @@ export default function Home() {
                 <div className="px-4 lg:px-6">
                   <ChartAreaInteractive />
                 </div>
-                <DataTable data={data} />
+                <DataTable data={data.slice(-10)} />
               </div>
             </div>
           </div>

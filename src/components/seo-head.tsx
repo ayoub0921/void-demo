@@ -36,7 +36,7 @@ export function SEOHead({
   const fullDescription = description || 
     'Dashboard e-commerce complet pour gérer vos commandes, suivre vos ventes et analyser vos performances commerciales.'
   
-  const fullUrl = url ? `https://void-ecommerce.com${url}` : 'https://void-ecommerce.com'
+  const fullUrl = url ? `https://ecomerce-dashboard.netlify.app${url}` : 'https://ecomerce-dashboard.netlify.app/'
   
   const defaultKeywords = [
     'dashboard e-commerce',

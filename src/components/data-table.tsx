@@ -31,6 +31,7 @@ import {
   IconGripVertical,
   IconLayoutColumns,
   IconLoader,
+  IconPlus,
 } from "@tabler/icons-react"
 import {
   ColumnDef,
@@ -157,7 +158,7 @@ const columns: ColumnDef<z.infer<typeof schema>>[] = [
   },
   {
     accessorKey: "orderNumber",
-    header: "Order Number",
+    header: "Numéro de Commande",
     cell: ({ row }) => (
       <div className="w-32">
         <Badge variant="outline" className="text-muted-foreground px-1.5">
@@ -168,7 +169,7 @@ const columns: ColumnDef<z.infer<typeof schema>>[] = [
   },
   {
     accessorKey: "customerName",
-    header: "Customer Name",
+    header: "Nom du Client",
     cell: ({ row }) => (
       <div className="w-32">
         <Badge variant="outline" className="text-muted-foreground px-1.5">
@@ -190,7 +191,7 @@ const columns: ColumnDef<z.infer<typeof schema>>[] = [
   },
   {
     accessorKey: "product",
-    header: "Product",
+    header: "Produit",
     cell: ({ row }) => (
       <div className="w-32">
         <Badge variant="outline" className="text-muted-foreground px-1.5">
@@ -201,120 +202,71 @@ const columns: ColumnDef<z.infer<typeof schema>>[] = [
   },
   {
     accessorKey: "status",
-    header: "Status",
-    cell: ({ row }) => (
-      <Badge variant="outline" className="text-muted-foreground px-1.5">
-        {row.original.status === "Done" || row.original.status === "Terminé" ? (
-          <IconCircleCheckFilled className="fill-green-500 dark:fill-green-400" />
-        ) : (
-          <IconLoader />
-        )}
-        {row.original.status === "Done" ? "Terminé" : 
-         row.original.status === "In Process" ? "En Cours" : 
-         row.original.status === "Terminé" ? "Terminé" :
-         row.original.status === "En Cours" ? "En Cours" :
-         row.original.status}
-      </Badge>
-    ),
+    header: "Statut",
+    cell: ({ row }) => {
+      const status = row.original.status;
+      let icon, variant: "default" | "secondary" | "outline", textColor;
+      
+      if (status === "Livré") {
+        icon = <IconCircleCheckFilled className="mr-2 h-4 w-4 fill-green-500 dark:fill-green-400" />;
+        variant = "default";
+        textColor = "text-green-600 dark:text-green-400";
+      } else if (status === "En cours de livraison") {
+        icon = <IconLoader className="mr-2 h-4 w-4 animate-spin" />;
+        variant = "secondary";
+        textColor = "text-blue-600 dark:text-blue-400";
+      } else if (status === "En préparation") {
+        icon = <IconLoader className="mr-2 h-4 w-4" />;
+        variant = "outline";
+        textColor = "text-orange-600 dark:text-orange-400";
+      } else {
+        icon = <IconLoader className="mr-2 h-4 w-4" />;
+        variant = "outline";
+        textColor = "text-muted-foreground";
+      }
+      
+      return (
+        <Badge variant={variant} className={`px-2 py-1 ${textColor}`}>
+          {icon}
+          {status}
+        </Badge>
+      );
+    },
   },
   {
     accessorKey: "amount",
-    header: () => <div className="w-full text-right">Amount</div>,
+    header: () => <div className="w-full text-right">Montant</div>,
     cell: ({ row }) => (
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          toast.promise(new Promise((resolve) => setTimeout(resolve, 1000)), {
-            loading: `Sauvegarde de ${row.original.orderNumber}`,
-            success: "Terminé",
-            error: "Erreur",
-          })
-        }}
-      >
-        <Label htmlFor={`${row.original.id}-amount`} className="sr-only">
-          Amount
-        </Label>
-        <Input
-          className="hover:bg-input/30 focus-visible:bg-background dark:hover:bg-input/30 dark:focus-visible:bg-input/30 h-8 w-16 border-transparent bg-transparent text-right shadow-none focus-visible:border dark:bg-transparent"
-          defaultValue={row.original.amount}
-          id={`${row.original.id}-amount`}
-        />
-      </form>
+      <div className="w-full text-right text-sm text-muted-foreground">
+        {row.original.amount}
+      </div>
     ),
   },
   {
     accessorKey: "date",
     header: () => <div className="w-full text-right">Date</div>,
     cell: ({ row }) => (
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          toast.promise(new Promise((resolve) => setTimeout(resolve, 1000)), {
-            loading: `Sauvegarde de ${row.original.orderNumber}`,
-            success: "Terminé",
-            error: "Erreur",
-          })
-        }}
-      >
-        <Label htmlFor={`${row.original.id}-date`} className="sr-only">
-          Date
-        </Label>
-        <Input
-          className="hover:bg-input/30 focus-visible:bg-background dark:hover:bg-input/30 dark:focus-visible:bg-input/30 h-8 w-16 border-transparent bg-transparent text-right shadow-none focus-visible:border dark:bg-transparent"
-          defaultValue={row.original.date}
-          id={`${row.original.id}-date`}
-        />
-      </form>
+      <div className="w-full text-right text-sm text-muted-foreground">
+        {row.original.date}
+      </div>
     ),
   },
   {
     accessorKey: "paymentMethod",
-    header: () => <div className="w-full text-right">Payment Method</div>,
+    header: () => <div className="w-full text-right">Méthode de Paiement</div>,
     cell: ({ row }) => (
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          toast.promise(new Promise((resolve) => setTimeout(resolve, 1000)), {
-            loading: `Sauvegarde de ${row.original.orderNumber}`,
-            success: "Terminé",
-            error: "Erreur",
-          })
-        }}
-      >
-        <Label htmlFor={`${row.original.id}-paymentMethod`} className="sr-only">
-          Payment Method
-        </Label>
-        <Input
-          className="hover:bg-input/30 focus-visible:bg-background dark:hover:bg-input/30 dark:focus-visible:bg-input/30 h-8 w-16 border-transparent bg-transparent text-right shadow-none focus-visible:border dark:bg-transparent"
-          defaultValue={row.original.paymentMethod}
-          id={`${row.original.id}-paymentMethod`}
-        />
-      </form>
+      <div className="w-full text-right text-sm text-muted-foreground">
+        {row.original.paymentMethod}
+      </div>
     ),
   },
   {
     accessorKey: "shippingAddress",
-    header: () => <div className="w-full text-right">Shipping Address</div>,
+    header: () => <div className="w-full text-right">Adresse de Livraison</div>,
     cell: ({ row }) => (
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          toast.promise(new Promise((resolve) => setTimeout(resolve, 1000)), {
-            loading: `Sauvegarde de ${row.original.orderNumber}`,
-            success: "Terminé",
-            error: "Erreur",
-          })
-        }}
-      >
-        <Label htmlFor={`${row.original.id}-shippingAddress`} className="sr-only">
-          Shipping Address
-        </Label>
-        <Input
-          className="hover:bg-input/30 focus-visible:bg-background dark:hover:bg-input/30 dark:focus-visible:bg-input/30 h-8 w-16 border-transparent bg-transparent text-right shadow-none focus-visible:border dark:bg-transparent"
-          defaultValue={row.original.shippingAddress}
-          id={`${row.original.id}-shippingAddress`}
-        />
-      </form>
+      <div className="w-full text-right text-sm text-muted-foreground">
+        {row.original.shippingAddress}
+      </div>
     ),
   },
   {
@@ -374,6 +326,8 @@ export function DataTable({
   data: z.infer<typeof schema>[]
 }) {
   const [data, setData] = React.useState(() => initialData)
+  const [filteredData, setFilteredData] = React.useState(() => initialData)
+  const [activeTab, setActiveTab] = React.useState("outline")
   const [rowSelection, setRowSelection] = React.useState({})
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({})
@@ -392,13 +346,41 @@ export function DataTable({
     useSensor(KeyboardSensor, {})
   )
 
+  // Fonction pour filtrer les données selon le statut
+  const filterDataByStatus = React.useCallback((status: string) => {
+    switch (status) {
+      case "pending":
+        return data.filter(item => item.status === "En préparation")
+      case "shipped":
+        return data.filter(item => item.status === "En cours de livraison")
+      case "delivered":
+        return data.filter(item => item.status === "Livré")
+      default:
+        return data
+    }
+  }, [data])
+
+  // Mettre à jour les données filtrées quand l'onglet change
+  React.useEffect(() => {
+    const filtered = filterDataByStatus(activeTab)
+    setFilteredData(filtered)
+    // Réinitialiser la pagination
+    setPagination(prev => ({ ...prev, pageIndex: 0 }))
+  }, [activeTab, filterDataByStatus])
+
+  // Mettre à jour les données filtrées quand les données initiales changent
+  React.useEffect(() => {
+    const filtered = filterDataByStatus(activeTab)
+    setFilteredData(filtered)
+  }, [data, activeTab, filterDataByStatus])
+
   const dataIds = React.useMemo<UniqueIdentifier[]>(
-    () => data?.map(({ id }) => id) || [],
-    [data]
+    () => filteredData?.map(({ id }) => id) || [],
+    [filteredData]
   )
 
   const table = useReactTable({
-    data,
+    data: filteredData,
     columns,
     state: {
       sorting,
@@ -433,16 +415,33 @@ export function DataTable({
     }
   }
 
+  // Compter les commandes par statut pour les badges
+  const getStatusCount = (status: string) => {
+    return data.filter(item => {
+      switch (status) {
+        case "pending":
+          return item.status === "En préparation"
+        case "shipped":
+          return item.status === "En cours de livraison"
+        case "delivered":
+          return item.status === "Livré"
+        default:
+          return false
+      }
+    }).length
+  }
+
   return (
     <Tabs
-      defaultValue="outline"
+      value={activeTab}
+      onValueChange={setActiveTab}
       className="w-full flex-col justify-start gap-6"
     >
       <div className="flex items-center justify-between px-4 lg:px-6">
         <Label htmlFor="view-selector" className="sr-only">
           Vue
         </Label>
-        <Select defaultValue="outline">
+        <Select value={activeTab} onValueChange={setActiveTab}>
           <SelectTrigger
             className="flex w-fit @4xl/main:hidden"
             size="sm"
@@ -460,10 +459,10 @@ export function DataTable({
         <TabsList className="**:data-[slot=badge]:bg-muted-foreground/30 hidden **:data-[slot=badge]:size-5 **:data-[slot=badge]:rounded-full **:data-[slot=badge]:px-1 @4xl/main:flex">
           <TabsTrigger value="outline">Toutes les Commandes</TabsTrigger>
           <TabsTrigger value="pending">
-            En Attente <Badge variant="secondary">5</Badge>
+            En Attente <Badge variant="secondary">{getStatusCount("pending")}</Badge>
           </TabsTrigger>
           <TabsTrigger value="shipped">
-            Expédiées <Badge variant="secondary">8</Badge>
+            Expédiées <Badge variant="secondary">{getStatusCount("shipped")}</Badge>
           </TabsTrigger>
           <TabsTrigger value="delivered">Livrées</TabsTrigger>
         </TabsList>
@@ -478,40 +477,55 @@ export function DataTable({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
-              {table
-                .getAllColumns()
-                .filter(
-                  (column) =>
-                    typeof column.accessorFn !== "undefined" &&
-                    column.getCanHide()
-                )
-                .map((column) => {
-                  return (
-                    <DropdownMenuCheckboxItem
-                      key={column.id}
-                      className="capitalize"
-                      checked={column.getIsVisible()}
-                      onCheckedChange={(value) =>
-                        column.toggleVisibility(!!value)
+                                {table
+                    .getAllColumns()
+                    .filter(
+                      (column) =>
+                        typeof column.accessorFn !== "undefined" &&
+                        column.getCanHide()
+                    )
+                    .map((column) => {
+                      const getColumnDisplayName = (columnId: string) => {
+                        const columnNames: Record<string, string> = {
+                          orderNumber: "Numéro de Commande",
+                          customerName: "Nom du Client",
+                          email: "Email",
+                          product: "Produit",
+                          status: "Statut",
+                          amount: "Montant",
+                          date: "Date",
+                          paymentMethod: "Méthode de Paiement",
+                          shippingAddress: "Adresse de Livraison"
+                        }
+                        return columnNames[columnId] || columnId
                       }
-                    >
-                      {column.id}
-                    </DropdownMenuCheckboxItem>
-                  )
-                })}
+                      
+                      return (
+                        <DropdownMenuCheckboxItem
+                          key={column.id}
+                          className="capitalize"
+                          checked={column.getIsVisible()}
+                          onCheckedChange={(value) =>
+                            column.toggleVisibility(!!value)
+                          }
+                        >
+                          {getColumnDisplayName(column.id)}
+                        </DropdownMenuCheckboxItem>
+                      )
+                    })}
             </DropdownMenuContent>
           </DropdownMenu>
-          {/* <Button variant="outline" size="sm">
+          <Button variant="outline" size="sm">
             <IconPlus />
             <span className="hidden lg:inline">Nouvelle Commande</span>
-          </Button> */}
+          </Button>
         </div>
       </div>
       <TabsContent
         value="outline"
-        className="relative flex flex-col gap-4 overflow-auto px-4 lg:px-6"
+        className="relative flex flex-col gap-4 px-4 lg:px-6"
       >
-        <div className="overflow-hidden rounded-lg border">
+        <div className="rounded-lg border bg-gradient-to-br from-background to-muted/20 shadow-lg">
           <DndContext
             collisionDetection={closestCenter}
             modifiers={[restrictToVerticalAxis]}
@@ -538,7 +552,7 @@ export function DataTable({
                   </TableRow>
                 ))}
               </TableHeader>
-              <TableBody className="**:data-[slot=table-cell]:first:w-8">
+              <TableBody className="**:data-[slot=table-cell]:first:w-8 bg-gradient-to-b from-transparent to-muted/5">
                 {table.getRowModel().rows?.length ? (
                   <SortableContext
                     items={dataIds}
@@ -552,9 +566,12 @@ export function DataTable({
                   <TableRow>
                     <TableCell
                       colSpan={columns.length}
-                      className="h-24 text-center"
+                      className="h-24 text-center text-muted-foreground"
                     >
-                      Aucun résultat.
+                      <div className="flex flex-col items-center gap-2">
+                        <div className="text-lg font-medium">Aucune commande trouvée</div>
+                        <div className="text-sm">Aucune commande trouvée pour ce statut.</div>
+                      </div>
                     </TableCell>
                   </TableRow>
                 )}
@@ -642,28 +659,397 @@ export function DataTable({
       </TabsContent>
       <TabsContent
         value="pending"
-        className="flex flex-col px-4 lg:px-6"
+        className="relative flex flex-col gap-4 overflow-auto px-4 lg:px-6"
       >
-        <div className="aspect-video w-full flex-1 rounded-lg border border-dashed">
-          <div className="flex h-full items-center justify-center">
-            <p className="text-muted-foreground">Commandes en attente de traitement</p>
+        <div className="overflow-hidden rounded-lg border">
+          <DndContext
+            collisionDetection={closestCenter}
+            modifiers={[restrictToVerticalAxis]}
+            onDragEnd={handleDragEnd}
+            sensors={sensors}
+            id={sortableId}
+          >
+            <Table>
+              <TableHeader className="bg-muted sticky top-0 z-10">
+                {table.getHeaderGroups().map((headerGroup) => (
+                  <TableRow key={headerGroup.id}>
+                    {headerGroup.headers.map((header) => {
+                      return (
+                        <TableHead key={header.id} colSpan={header.colSpan}>
+                          {header.isPlaceholder
+                            ? null
+                            : flexRender(
+                                header.column.columnDef.header,
+                                header.getContext()
+                              )}
+                        </TableHead>
+                      )
+                    })}
+                  </TableRow>
+                ))}
+              </TableHeader>
+              <TableBody className="**:data-[slot=table-cell]:first:w-8">
+                {table.getRowModel().rows?.length ? (
+                  <SortableContext
+                    items={dataIds}
+                    strategy={verticalListSortingStrategy}
+                  >
+                    {table.getRowModel().rows.map((row) => (
+                      <DraggableRow key={row.id} row={row} />
+                    ))}
+                  </SortableContext>
+                ) : (
+                  <TableRow>
+                    <TableCell
+                      colSpan={columns.length}
+                      className="h-24 text-center"
+                    >
+                      Aucune commande en attente.
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </DndContext>
+        </div>
+        <div className="flex items-center justify-between px-4">
+          <div className="text-muted-foreground hidden flex-1 text-sm lg:flex">
+            {table.getFilteredSelectedRowModel().rows.length} sur{" "}
+            {table.getFilteredRowModel().rows.length} ligne(s) sélectionnée(s).
+          </div>
+          <div className="flex w-full items-center gap-8 lg:w-fit">
+            <div className="hidden items-center gap-2 lg:flex">
+              <Label htmlFor="rows-per-page" className="text-sm font-medium">
+                Lignes par page
+              </Label>
+              <Select
+                value={`${table.getState().pagination.pageSize}`}
+                onValueChange={(value) => {
+                  table.setPageSize(Number(value))
+                }}
+              >
+                <SelectTrigger size="sm" className="w-20" id="rows-per-page">
+                  <SelectValue
+                    placeholder={table.getState().pagination.pageSize}
+                  />
+                </SelectTrigger>
+                <SelectContent side="top">
+                  {[10, 20, 30, 40, 50].map((pageSize) => (
+                    <SelectItem key={pageSize} value={`${pageSize}`}>
+                      {pageSize}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="flex w-fit items-center justify-center text-sm font-medium">
+              Page {table.getState().pagination.pageIndex + 1} sur{" "}
+              {table.getPageCount()}
+            </div>
+            <div className="ml-auto flex items-center gap-2 lg:ml-0">
+              <Button
+                variant="outline"
+                className="hidden h-8 w-8 p-0 lg:flex"
+                onClick={() => table.setPageIndex(0)}
+                disabled={!table.getCanPreviousPage()}
+              >
+                <span className="sr-only">Aller à la première page</span>
+                <IconChevronsLeft />
+              </Button>
+              <Button
+                variant="outline"
+                className="size-8"
+                size="icon"
+                onClick={() => table.previousPage()}
+                disabled={!table.getCanPreviousPage()}
+              >
+                <span className="sr-only">Aller à la page précédente</span>
+                <IconChevronLeft />
+              </Button>
+              <Button
+                variant="outline"
+                className="size-8"
+                size="icon"
+                onClick={() => table.nextPage()}
+                disabled={!table.getCanNextPage()}
+              >
+                <span className="sr-only">Aller à la page suivante</span>
+                <IconChevronRight />
+              </Button>
+              <Button
+                variant="outline"
+                className="hidden size-8 lg:flex"
+                size="icon"
+                onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+                disabled={!table.getCanNextPage()}
+              >
+                <span className="sr-only">Aller à la dernière page</span>
+                <IconChevronsRight />
+              </Button>
+            </div>
           </div>
         </div>
       </TabsContent>
-      <TabsContent value="shipped" className="flex flex-col px-4 lg:px-6">
-        <div className="aspect-video w-full flex-1 rounded-lg border border-dashed">
-          <div className="flex h-full items-center justify-center">
-            <p className="text-muted-foreground">Commandes expédiées en cours de livraison</p>
+      <TabsContent value="shipped" className="relative flex flex-col gap-4 overflow-auto px-4 lg:px-6">
+        <div className="overflow-hidden rounded-lg border">
+          <DndContext
+            collisionDetection={closestCenter}
+            modifiers={[restrictToVerticalAxis]}
+            onDragEnd={handleDragEnd}
+            sensors={sensors}
+            id={sortableId}
+          >
+            <Table>
+              <TableHeader className="bg-muted sticky top-0 z-10">
+                {table.getHeaderGroups().map((headerGroup) => (
+                  <TableRow key={headerGroup.id}>
+                    {headerGroup.headers.map((header) => {
+                      return (
+                        <TableHead key={header.id} colSpan={header.colSpan}>
+                          {header.isPlaceholder
+                            ? null
+                            : flexRender(
+                                header.column.columnDef.header,
+                                header.getContext()
+                              )}
+                        </TableHead>
+                      )
+                    })}
+                  </TableRow>
+                ))}
+              </TableHeader>
+              <TableBody className="**:data-[slot=table-cell]:first:w-8">
+                {table.getRowModel().rows?.length ? (
+                  <SortableContext
+                    items={dataIds}
+                    strategy={verticalListSortingStrategy}
+                  >
+                    {table.getRowModel().rows.map((row) => (
+                      <DraggableRow key={row.id} row={row} />
+                    ))}
+                  </SortableContext>
+                ) : (
+                  <TableRow>
+                    <TableCell
+                      colSpan={columns.length}
+                      className="h-24 text-center"
+                    >
+                      Aucune commande expédiée.
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </DndContext>
+        </div>
+        <div className="flex items-center justify-between px-4">
+          <div className="text-muted-foreground hidden flex-1 text-sm lg:flex">
+            {table.getFilteredSelectedRowModel().rows.length} sur{" "}
+            {table.getFilteredRowModel().rows.length} ligne(s) sélectionnée(s).
+          </div>
+          <div className="flex w-full items-center gap-8 lg:w-fit">
+            <div className="hidden items-center gap-2 lg:flex">
+              <Label htmlFor="rows-per-page" className="text-sm font-medium">
+                Lignes par page
+              </Label>
+              <Select
+                value={`${table.getState().pagination.pageSize}`}
+                onValueChange={(value) => {
+                  table.setPageSize(Number(value))
+                }}
+              >
+                <SelectTrigger size="sm" className="w-20" id="rows-per-page">
+                  <SelectValue
+                    placeholder={table.getState().pagination.pageSize}
+                  />
+                </SelectTrigger>
+                <SelectContent side="top">
+                  {[10, 20, 30, 40, 50].map((pageSize) => (
+                    <SelectItem key={pageSize} value={`${pageSize}`}>
+                      {pageSize}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="flex w-fit items-center justify-center text-sm font-medium">
+              Page {table.getState().pagination.pageIndex + 1} sur{" "}
+              {table.getPageCount()}
+            </div>
+            <div className="ml-auto flex items-center gap-2 lg:ml-0">
+              <Button
+                variant="outline"
+                className="hidden h-8 w-8 p-0 lg:flex"
+                onClick={() => table.setPageIndex(0)}
+                disabled={!table.getCanPreviousPage()}
+              >
+                <span className="sr-only">Aller à la première page</span>
+                <IconChevronsLeft />
+              </Button>
+              <Button
+                variant="outline"
+                className="size-8"
+                size="icon"
+                onClick={() => table.previousPage()}
+                disabled={!table.getCanPreviousPage()}
+              >
+                <span className="sr-only">Aller à la page précédente</span>
+                <IconChevronLeft />
+              </Button>
+              <Button
+                variant="outline"
+                className="size-8"
+                size="icon"
+                onClick={() => table.nextPage()}
+                disabled={!table.getCanNextPage()}
+              >
+                <span className="sr-only">Aller à la page suivante</span>
+                <IconChevronRight />
+              </Button>
+              <Button
+                variant="outline"
+                className="hidden size-8 lg:flex"
+                size="icon"
+                onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+                disabled={!table.getCanNextPage()}
+              >
+                <span className="sr-only">Aller à la dernière page</span>
+                <IconChevronsRight />
+              </Button>
+            </div>
           </div>
         </div>
       </TabsContent>
       <TabsContent
         value="delivered"
-        className="flex flex-col px-4 lg:px-6"
+        className="relative flex flex-col gap-4 overflow-auto px-4 lg:px-6"
       >
-        <div className="aspect-video w-full flex-1 rounded-lg border border-dashed">
-          <div className="flex h-full items-center justify-center">
-            <p className="text-muted-foreground">Commandes livrées avec succès</p>
+        <div className="overflow-hidden rounded-lg border">
+          <DndContext
+            collisionDetection={closestCenter}
+            modifiers={[restrictToVerticalAxis]}
+            onDragEnd={handleDragEnd}
+            sensors={sensors}
+            id={sortableId}
+          >
+            <Table>
+              <TableHeader className="bg-muted sticky top-0 z-10">
+                {table.getHeaderGroups().map((headerGroup) => (
+                  <TableRow key={headerGroup.id}>
+                    {headerGroup.headers.map((header) => {
+                      return (
+                        <TableHead key={header.id} colSpan={header.colSpan}>
+                          {header.isPlaceholder
+                            ? null
+                            : flexRender(
+                                header.column.columnDef.header,
+                                header.getContext()
+                              )}
+                        </TableHead>
+                      )
+                    })}
+                  </TableRow>
+                ))}
+              </TableHeader>
+              <TableBody className="**:data-[slot=table-cell]:first:w-8">
+                {table.getRowModel().rows?.length ? (
+                  <SortableContext
+                    items={dataIds}
+                    strategy={verticalListSortingStrategy}
+                  >
+                    {table.getRowModel().rows.map((row) => (
+                      <DraggableRow key={row.id} row={row} />
+                    ))}
+                  </SortableContext>
+                ) : (
+                  <TableRow>
+                    <TableCell
+                      colSpan={columns.length}
+                      className="h-24 text-center"
+                    >
+                      Aucune commande livrée.
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </DndContext>
+        </div>
+        <div className="flex items-center justify-between px-4">
+          <div className="text-muted-foreground hidden flex-1 text-sm lg:flex">
+            {table.getFilteredSelectedRowModel().rows.length} sur{" "}
+            {table.getFilteredRowModel().rows.length} ligne(s) sélectionnée(s).
+          </div>
+          <div className="flex w-full items-center gap-8 lg:w-fit">
+            <div className="hidden items-center gap-2 lg:flex">
+              <Label htmlFor="rows-per-page" className="text-sm font-medium">
+                Lignes par page
+              </Label>
+              <Select
+                value={`${table.getState().pagination.pageSize}`}
+                onValueChange={(value) => {
+                  table.setPageSize(Number(value))
+                }}
+              >
+                <SelectTrigger size="sm" className="w-20" id="rows-per-page">
+                  <SelectValue
+                    placeholder={table.getState().pagination.pageSize}
+                  />
+                </SelectTrigger>
+                <SelectContent side="top">
+                  {[10, 20, 30, 40, 50].map((pageSize) => (
+                    <SelectItem key={pageSize} value={`${pageSize}`}>
+                      {pageSize}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="flex w-fit items-center justify-center text-sm font-medium">
+              Page {table.getState().pagination.pageIndex + 1} sur{" "}
+              {table.getPageCount()}
+            </div>
+            <div className="ml-auto flex items-center gap-2 lg:ml-0">
+              <Button
+                variant="outline"
+                className="hidden h-8 w-8 p-0 lg:flex"
+                onClick={() => table.setPageIndex(0)}
+                disabled={!table.getCanPreviousPage()}
+              >
+                <span className="sr-only">Aller à la première page</span>
+                <IconChevronsLeft />
+              </Button>
+              <Button
+                variant="outline"
+                className="size-8"
+                size="icon"
+                onClick={() => table.previousPage()}
+                disabled={!table.getCanPreviousPage()}
+              >
+                <span className="sr-only">Aller à la page précédente</span>
+                <IconChevronLeft />
+              </Button>
+              <Button
+                variant="outline"
+                className="size-8"
+                size="icon"
+                onClick={() => table.nextPage()}
+                disabled={!table.getCanNextPage()}
+              >
+                <span className="sr-only">Aller à la page suivante</span>
+                <IconChevronRight />
+              </Button>
+              <Button
+                variant="outline"
+                className="hidden size-8 lg:flex"
+                size="icon"
+                onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+                disabled={!table.getCanNextPage()}
+              >
+                <span className="sr-only">Aller à la dernière page</span>
+                <IconChevronsRight />
+              </Button>
+            </div>
           </div>
         </div>
       </TabsContent>

@@ -14,7 +14,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/'],
       },
     ],
-    sitemap: 'https://void-ecommerce.com/sitemap.xml',
-    host: 'https://void-ecommerce.com',
+      sitemap: 'https://ecomerce-dashboard.netlify.app/sitemap.xml',
+  host: 'https://ecomerce-dashboard.netlify.app/',
   }
 }

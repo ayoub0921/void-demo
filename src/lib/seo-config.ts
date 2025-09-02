@@ -2,7 +2,7 @@ export const seoConfig = {
   // Site Configuration
   site: {
     name: "Dashboard E-commerce Void",
-    url: "https://void-ecommerce.com",
+    url: "https://ecomerce-dashboard.netlify.app/",
     description: "Dashboard e-commerce complet pour gérer vos commandes, suivre vos ventes et analyser vos performances commerciales",
     logo: "/logo.png",
     favicon: "/favicon.ico",
@@ -68,10 +68,10 @@ export const seoConfig = {
 
   // Verification Codes
   verification: {
-    google: "your-google-verification-code",
-    yandex: "your-yandex-verification-code",
-    yahoo: "your-yahoo-verification-code",
-    bing: "your-bing-verification-code",
+    google: "google-verification-code",
+    yandex: "yandex-verification-code",
+    yahoo: "yahoo-verification-code",
+    bing: "bing-verification-code",
   },
 
   // Social Media Links
@@ -84,8 +84,8 @@ export const seoConfig = {
 
   // Contact Information
   contact: {
-    email: "contact@void-ecommerce.com",
-    phone: "+212-5-22-XX-XX-XX",
+    email: "contact@ecomerce-dashboard.netlify.app",
+    phone: "+212-5-22-22-22-22",
     address: {
       street: "123 Rue Hassan II",
       city: "Casablanca",
@@ -120,7 +120,7 @@ export const seoConfig = {
 
   // Sitemap Configuration
   sitemap: {
-    baseUrl: "https://void-ecommerce.com",
+    baseUrl: "https://ecomerce-dashboard.netlify.app/",
     routes: [
       { path: "/", priority: 1.0, changeFreq: "daily" },
       { path: "/dashboard", priority: 0.9, changeFreq: "daily" },

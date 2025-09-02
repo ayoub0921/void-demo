@@ -36,107 +36,25 @@ const data = {
     },
     {
       title: "Commandes",
-      url: "#",
+      url: "/commandes",
       icon: IconListDetails,
     },
     {
       title: "Produits",
-      url: "#",
+      url: "/produits",
       icon: IconFolder,
     },
     {
       title: "Clients",
-      url: "#",
+      url: "/clients",
       icon: IconUsers,
     },
     {
       title: "Analytics",
-      url: "#",
+      url: "/analytics",
       icon: IconReport,
     },
   ],
-  // navClouds: [
-  //   {
-  //     title: "Capture",
-  //     icon: IconCamera,
-  //     isActive: true,
-  //     url: "#",
-  //     items: [
-  //       {
-  //         title: "Propositions Actives",
-  //         url: "#",
-  //       },
-  //       {
-  //         title: "Archivées",
-  //         url: "#",
-  //       },
-  //     ],
-  //   },
-  //   {
-  //     title: "Proposition",
-  //     icon: IconFileDescription,
-  //     url: "#",
-  //     items: [
-  //       {
-  //         title: "Propositions Actives",
-  //         url: "#",
-  //       },
-  //       {
-  //         title: "Archivées",
-  //         url: "#",
-  //       },
-  //     ],
-  //   },
-  //   {
-  //     title: "Invites",
-  //     icon: IconFileAi,
-  //     url: "#",
-  //     items: [
-  //       {
-  //         title: "Propositions Actives",
-  //         url: "#",
-  //       },
-  //       {
-  //         title: "Archivées",
-  //         url: "#",
-  //       },
-  //     ],
-  //   },
-  // ],
-  // navSecondary: [
-  //   {
-  //     title: "Paramètres",
-  //     url: "#",
-  //     icon: IconSettings,
-  //   },
-  //   {
-  //     title: "Obtenir de l'Aide",
-  //     url: "#",
-  //     icon: IconHelp,
-  //   },
-  //   {
-  //     title: "Rechercher",
-  //     url: "#",
-  //     icon: IconSearch,
-  //   },
-  // ],
-  // documents: [
-  //   {
-  //     name: "Bibliothèque de Données",
-  //     url: "#",
-  //     icon: IconDatabase,
-  //   },
-  //   {
-  //     name: "Rapports",
-  //     url: "#",
-  //     icon: IconReport,
-  //   },
-  //   {
-  //     name: "Assistant Word",
-  //     url: "#",
-  //     icon: IconFileWord,
-  //   },
-  // ],
 }
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {

@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL('https://void-ecommerce.com'),
+  metadataBase: new URL('https://ecomerce-dashboard.netlify.app/'),
   alternates: {
     canonical: '/',
     languages: {
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
-    url: 'https://void-ecommerce.com',
+          url: 'https://ecomerce-dashboard.netlify.app/',
     siteName: 'Dashboard E-commerce Void',
-    title: 'Dashboard E-commerce - Gestion des Commandes',
+    title: 'Dashboard E-commerce Void',
     description: 'Dashboard e-commerce complet pour gérer vos commandes, suivre vos ventes et analyser vos performances commerciales.',
     images: [
       {
@@ -81,11 +81,11 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  // verification: {
-  //   google: 'your-google-verification-code',
-  //   yandex: 'your-yandex-verification-code',
-  //   yahoo: 'your-yahoo-verification-code',
-  // },
+  verification: {
+    google: 'my-google-verification-code',
+    yandex: 'my-yandex-verification-code',
+    yahoo: 'my-yahoo-verification-code',
+  },
   category: 'e-commerce',
   classification: 'business',
   other: {

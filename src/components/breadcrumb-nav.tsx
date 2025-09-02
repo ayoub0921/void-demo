@@ -28,7 +28,7 @@ export function BreadcrumbNav({ items, className = '' }: BreadcrumbNavProps) {
       <nav className={`flex ${className}`} aria-label="Breadcrumb">
         <ol className="flex items-center space-x-2">
           {allItems.map((item, index) => (
-            <li key={item.url} className="flex items-center">
+            <li key={`${item.url}-${index}`} className="flex items-center">
               {index > 0 && (
                 <IconChevronRight className="mx-2 h-4 w-4 text-muted-foreground" />
               )}

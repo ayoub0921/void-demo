@@ -35,8 +35,8 @@ export function OrganizationStructuredData() {
       type="Organization"
       data={{
         name: "Void",
-        url: "https://void-ecommerce.com",
-        logo: "https://void-ecommerce.com/logo.png",
+        url: "https://ecomerce-dashboard.netlify.app/",
+        logo: "https://ecomerce-dashboard.netlify.app/logo.png",
         description: "Entreprise spécialisée dans les solutions e-commerce et tableaux de bord de gestion",
         address: {
           "@type": "PostalAddress",
@@ -47,7 +47,7 @@ export function OrganizationStructuredData() {
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "customer service",
-          email: "contact@void-ecommerce.com"
+          email: "contact@ecomerce-dashboard.netlify.app"
         },
         sameAs: [
           "https://twitter.com/void_ecommerce",
@@ -65,7 +65,7 @@ export function WebSiteStructuredData() {
       type="WebSite"
       data={{
         name: "Dashboard E-commerce Void",
-        url: "https://void-ecommerce.com",
+        url: "https://ecomerce-dashboard.netlify.app/",
         description: "Dashboard e-commerce complet pour gérer vos commandes, suivre vos ventes et analyser vos performances commerciales",
         publisher: {
           "@type": "Organization",
@@ -73,7 +73,7 @@ export function WebSiteStructuredData() {
         },
         potentialAction: {
           "@type": "SearchAction",
-          target: "https://void-ecommerce.com/search?q={search_term_string}",
+          target: "https://ecomerce-dashboard.netlify.app/search?q={search_term_string}",
           "query-input": "required name=search_term_string"
         }
       }}
@@ -125,7 +125,7 @@ export function BreadcrumbStructuredData({ items }: { items: Array<{ name: strin
           "@type": "ListItem",
           position: index + 1,
           name: item.name,
-          item: `https://void-ecommerce.com${item.url}`
+          item: `https://ecomerce-dashboard.netlify.app${item.url}`
         }))
       }}
     />
