@@ -55,9 +55,9 @@ import {
   IconLayoutColumns,
   IconPlus,
   IconPackage,
-  IconTrendingUp,
+
 } from "@tabler/icons-react"
-import { toast } from "sonner"
+
 
 export const productSchema = z.object({
   id: z.number(),

@@ -7,10 +7,10 @@ import {
   SidebarInset,
   SidebarProvider,
 } from "@/components/ui/sidebar"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+
 import { Button } from "@/components/ui/button"
-import { IconPlus, IconPackage, IconTrendingUp, IconAlertCircle, IconCircleCheck } from "@tabler/icons-react"
+import { IconPlus, IconPackage, IconTrendingUp, IconAlertCircle } from "@tabler/icons-react"
 import { ProductsTable, productSchema } from "@/components/products-table"
 import { z } from "zod"
 
@@ -178,7 +178,7 @@ export default function ProduitsPage() {
                   </Card>
                   <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                      <CardTitle className="text-sm font-medium">Chiffre d'Affaires</CardTitle>
+                      <CardTitle className="text-sm font-medium">Chiffre d&apos;Affaires</CardTitle>
                       <IconTrendingUp className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>

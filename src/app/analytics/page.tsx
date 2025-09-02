@@ -11,7 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { IconTrendingUp, IconTrendingDown, IconUsers, IconShoppingCart, IconCurrencyDollar, IconPackage, IconCalendar, IconChartBar, IconChartPie, IconActivity } from "@tabler/icons-react"
+import { IconTrendingUp, IconTrendingDown, IconUsers, IconShoppingCart, IconPackage, IconCalendar, IconChartBar, IconChartPie, IconActivity } from "@tabler/icons-react"
 
 const analyticsData = {
   overview: {
@@ -136,7 +136,7 @@ export default function AnalyticsPage() {
                 <div className="grid gap-4 px-4 lg:px-6 md:grid-cols-2 lg:grid-cols-4">
                   <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                      <CardTitle className="text-sm font-medium">Chiffre d'Affaires</CardTitle>
+                      <CardTitle className="text-sm font-medium">Chiffre d&apos;Affaires</CardTitle>
                       {/* <span className="text-muted-foreground">DH</span> */}
                     </CardHeader>
                     <CardContent>
@@ -204,7 +204,7 @@ export default function AnalyticsPage() {
                 <div className="px-4 lg:px-6">
                   <Tabs defaultValue="overview" className="w-full">
                     <TabsList className="grid w-full grid-cols-4">
-                      <TabsTrigger value="overview">Vue d'ensemble</TabsTrigger>
+                      <TabsTrigger value="overview">Vue d&apos;ensemble</TabsTrigger>
                       <TabsTrigger value="products">Produits</TabsTrigger>
                       <TabsTrigger value="categories">Catégories</TabsTrigger>
                       <TabsTrigger value="customers">Clients</TabsTrigger>
